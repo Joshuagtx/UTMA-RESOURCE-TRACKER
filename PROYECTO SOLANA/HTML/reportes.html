@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reportes</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#020617;color:white;}
+
+.layout{display:grid;grid-template-columns:260px 1fr;height:100vh;}
+
+.sidebar{padding:20px;border-right:1px solid rgba(255,255,255,0.1);}
+.main{padding:30px;}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:15px;border-radius:12px;margin-bottom:15px;
+  transition:0.3s;
+}
+.card:hover{transform:scale(1.02);}
+
+.badge{padding:5px 10px;border-radius:20px;font-size:12px;}
+.pendiente{background:#f59e0b;}
+.resuelto{background:#22c55e;}
+
+button{margin-top:10px;padding:8px;background:#6366F1;border:none;color:white;cursor:pointer;}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<div class="sidebar">
+  <img src="assets/logo.png" width="40"><br><br>
+  <button onclick="go('dashboard.html')">Dashboard</button>
+  <button onclick="go('reportes.html')">Reportes</button>
+  <button onclick="go('stats.html')">Stats</button>
+</div>
+
+<div class="main">
+<h1>Reportes</h1>
+<div id="lista"></div>
+</div>
+
+</div>
+
+<script>
+let data=JSON.parse(localStorage.getItem("reportes"))||[];
+
+function render(){
+  lista.innerHTML="";
+  data.forEach((r,i)=>{
+    lista.innerHTML+=`
+    <div class="card">
+      <b>${r.tipo}</b><br>
+      ${r.ubicacion}<br>
+      ${r.usuario}<br>
+      ${new Date(r.timestamp).toLocaleString()}<br>
+      <span class="badge ${r.estado}">${r.estado}</span><br>
+      ${r.estado=="pendiente"?`<button onclick="res(${i})">Resolver</button>`:""}
+    </div>`;
+  });
+}
+
+function res(i){
+  data[i].estado="resuelto";
+  localStorage.setItem("reportes",JSON.stringify(data));
+  render();
+}
+
+function go(p){window.location=p;}
+
+render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>UTMA | Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #1e293b, #020617);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.container {
+  display: flex;
+  width: 800px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  animation: fadeIn 1s ease;
+}
+
+.left {
+  flex: 1;
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+  padding: 40px;
+}
+
+.right {
+  flex: 1;
+  background: #020617;
+  padding: 40px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #0f172a;
+  color: white;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #6366F1;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+  <img src="assets/logo.png" width="80">
+  <h1>UTMA Resource System</h1>
+  <p>Monitoreo inteligente de recursos</p>
+</div>
+
+<div class="right">
+  <h2>Iniciar sesión</h2>
+  <input type="email" id="email" placeholder="Correo institucional">
+  <input type="password" placeholder="Contraseña">
+  <button onclick="login()">Acceder</button>
+</div>
+
+</div>
+
+<script>
+function login(){
+  const email = document.getElementById("email").value;
+  if(!email.includes("@")) return alert("Correo inválido");
+
+  localStorage.setItem("user", email);
+  window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>

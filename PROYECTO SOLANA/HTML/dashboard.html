@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {margin:0;font-family:'Inter';background:#020617;color:white;}
+
+.layout {display:grid;grid-template-columns:260px 1fr;height:100vh;}
+
+.sidebar {padding:20px;border-right:1px solid rgba(255,255,255,0.1);}
+.logo {display:flex;align-items:center;gap:10px;margin-bottom:30px;}
+
+.nav button {
+  width:100%;padding:12px;background:none;border:none;color:white;
+  text-align:left;border-radius:8px;cursor:pointer;
+}
+.nav button:hover {background:rgba(255,255,255,0.08);}
+
+.main {padding:30px;animation:fadeIn 0.8s;}
+
+.metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+
+.metric {
+  background:rgba(255,255,255,0.05);
+  padding:20px;border-radius:15px;
+  transition:0.3s;
+}
+.metric:hover {transform:translateY(-5px);}
+
+.card {
+  margin-top:20px;
+  background:rgba(255,255,255,0.05);
+  padding:20px;border-radius:15px;
+}
+
+input,select {
+  width:100%;padding:10px;margin-top:10px;
+  background:#0f172a;border:none;color:white;border-radius:8px;
+}
+
+button.primary {
+  margin-top:10px;padding:12px;width:100%;
+  background:#6366F1;border:none;border-radius:8px;cursor:pointer;
+}
+
+@keyframes fadeIn {
+  from{opacity:0;transform:translateY(15px);}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<div class="sidebar">
+  <div class="logo">
+    <img src="assets/logo.png" width="40">
+    <b>UTMA</b>
+  </div>
+
+  <div class="nav">
+    <button onclick="go('dashboard.html')">Dashboard</button>
+    <button onclick="go('reportes.html')">Reportes</button>
+    <button onclick="go('stats.html')">Estadísticas</button>
+  </div>
+</div>
+
+<div class="main">
+
+<h1>Dashboard</h1>
+<p id="user"></p>
+
+<div class="metrics">
+  <div class="metric"><p>Total</p><h2 id="total"></h2></div>
+  <div class="metric"><p>Pendientes</p><h2 id="pendientes"></h2></div>
+  <div class="metric"><p>Resueltos</p><h2 id="resueltos"></h2></div>
+</div>
+
+<div class="card">
+<h3>Crear Reporte</h3>
+
+<select id="tipo">
+<option>agua</option>
+<option>gel</option>
+<option>papel</option>
+<option>jabon</option>
+</select>
+
+<input id="ubicacion" placeholder="Ubicación">
+
+<button class="primary" onclick="crear()">Crear</button>
+</div>
+
+</div>
+</div>
+
+<script>
+document.getElementById("user").innerText=localStorage.getItem("user");
+
+function crear(){
+  let r={
+    tipo:tipo.value,
+    ubicacion:ubicacion.value,
+    usuario:localStorage.getItem("user"),
+    timestamp:Date.now(),
+    estado:"pendiente"
+  };
+
+  let data=JSON.parse(localStorage.getItem("reportes"))||[];
+  data.push(r);
+  localStorage.setItem("reportes",JSON.stringify(data));
+  load();
+}
+
+function load(){
+  let d=JSON.parse(localStorage.getItem("reportes"))||[];
+  total.innerText=d.length;
+  pendientes.innerText=d.filter(x=>x.estado=="pendiente").length;
+  resueltos.innerText=d.filter(x=>x.estado=="resuelto").length;
+}
+
+function go(p){window.location=p;}
+
+load();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Stats</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{background:#020617;color:white;font-family:Arial;padding:30px;}
+canvas{background:rgba(255,255,255,0.05);padding:20px;border-radius:10px;}
+</style>
+</head>
+
+<body>
+
+<h1>Estadísticas</h1>
+<canvas id="c"></canvas>
+
+<script>
+let data=JSON.parse(localStorage.getItem("reportes"))||[];
+
+let s={agua:0,gel:0,papel:0,jabon:0};
+
+data.forEach(r=>s[r.tipo]++);
+
+new Chart(c,{
+  type:"bar",
+  data:{
+    labels:["Agua","Gel","Papel","Jabón"],
+    datasets:[{data:[s.agua,s.gel,s.papel,s.jabon]}]
+  }
+});
+</script>
+
+</body>
+</html>
